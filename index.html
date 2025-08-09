@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Raksha Bandhan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a148c; /* Royal Purple */
+            --secondary-color: #7b1fa2; /* Lighter Purple */
+            --green-color: #28a745;     /* Festive Green */
+            --gold-color: #ffab40;      /* Festive Gold */
+            --text-color: #555;
+        }
+
+        body {
+            font-family: 'Mukta', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 380px;
+            width: 95%;
+            padding: 25px;
+            z-index: 1;
+            position: relative;
+        }
+
+        /* --- Gulshan Remixer नाम के लिए नई स्टाइल --- */
+        .remixer-name {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .play-music-button {
+            background: linear-gradient(45deg, var(--gold-color), #ffc107);
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .play-music-button:hover {
+            transform: scale(1.05);
+        }
+
+        .gif-container { 
+            position: relative; 
+            margin-bottom: 20px;
+            width: 100%;
+            padding-top: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .gif-container img { 
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #f7f7f7;
+        }
+
+        #greetingMessage { display: none; font-size: 24px; color: var(--primary-color); margin-bottom: 20px; }
+        #greetingMessage .sender-name { font-family: 'Kaushan Script', cursive; color: var(--primary-color); font-size: 32px; display: block; }
+        #senderForm .form-title { font-family: 'Kaushan Script', cursive; font-size: 32px; font-weight: 600; color: var(--primary-color); margin-bottom: 15px; }
+        .name-input { width: calc(100% - 24px); padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 10px; font-size: 16px; text-align: center; }
+        .name-input:focus { outline: none; border-color: var(--gold-color); box-shadow: 0 0 8px rgba(255, 171, 64, 0.5); }
+        .whatsapp-button { display: block; background: linear-gradient(45deg, var(--green-color), #218838); color: white; padding: 14px 20px; text-decoration: none; border-radius: 50px; font-weight: bold; font-size: 18px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border: none; margin-bottom: 20px; }
+        .whatsapp-button:hover { transform: translateY(-3px); box-shadow: 0 7px 20px rgba(0,0,0,0.3); }
+        
+        .gift-button {
+            display: inline-block; padding: 10px 25px; background: linear-gradient(45deg, #ffc107, #ff9800); color: #333; font-weight: bold; font-size: 16px; border-radius: 50px; text-decoration: none; animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <audio id="rakhiAudio" src="rakhi.mp3" loop></audio>
+
+    <div class="main-container">
+        
+        <!-- नाम सबसे ऊपर आ गया है -->
+        <div class="remixer-name">Gulshan Remixer</div>
+
+        <button id="playMusicBtn" class="play-music-button">🎵 Play Music 🎵</button>
+
+        <div class="gif-container">
+            <!-- यहाँ से नाम हटा दिया गया है -->
+            <img src="rakhi.gif" alt="Happy Raksha Bandhan Image">
+        </div>
+
+        <div id="greetingMessage">
+            आपको <span id="senderName" class="sender-name"></span> की ओर से रक्षा बंधन की हार्दिक शुभकामनाएं!
+        </div>
+
+        <div id="senderForm">
+            <h3 class="form-title">अपना नाम लिखें</h3>
+            <input type="text" id="userName" class="name-input" placeholder="यहाँ अपना नाम दर्ज करें">
+        </div>
+        
+        <a class="whatsapp-button" href="javascript:void(0);" onclick="shareOnWhatsApp()">
+            WhatsApp पर शेयर करें
+        </a>
+        
+        <a href="https://amzn.to/4lm3r0K" target="_blank" class="gift-button">
+            🎁 Free Gift Claim करें 🎁
+        </a>
+    </div>
+
+    <script>
+        const playBtn = document.getElementById('playMusicBtn');
+        const audio = document.getElementById('rakhiAudio');
+        playBtn.addEventListener('click', function() {
+            audio.play().then(() => {
+                playBtn.style.display = 'none';
+            }).catch(error => {
+                console.error("Audio playback failed:", error);
+                alert("Could not play audio. Please check browser permissions.");
+            });
+        });
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from'); 
+            if (senderName) {
+                document.getElementById('senderName').textContent = senderName;
+                document.getElementById('greetingMessage').style.display = 'block';
+                document.getElementById('senderForm').style.display = 'none';
+                playBtn.style.display = 'block'; 
+            }
+        };
+
+        function shareOnWhatsApp() {
+            const userNameInput = document.getElementById('userName');
+            const senderName = userNameInput.value;
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('from')) {
+                 var existingMessage = `✨ ${urlParams.get('from')} की तरफ से आपको रक्षा बंधन की हार्दिक शुभकामनाएं! ✨\n\nयह विशेष शुभकामना संदेश देखें:\n${window.location.href}`;
+                 var whatsappUrl = "whatsapp://send?text=" + encodeURIComponent(existingMessage);
+                 window.location.href = whatsappUrl;
+                 return;
+            }
+            if (senderName.trim() === '') {
+                alert('कृपया पहले अपना नाम दर्ज करें।');
+                return;
+            }
+            const baseUrl = window.location.href.split('?')[0];
+            const personalizedUrl = `${baseUrl}?from=${encodeURIComponent(senderName)}`;
+            var message = `✨ मैंने आपके लिए एक विशेष रक्षा बंधन शुभकामना संदेश भेजा है! ✨\n\nइसे खोलने के लिए नीचे दिए गए लिंक पर क्लिक करें:\n${personalizedUrl}`;
+            var whatsappUrl = "whatsapp://send?text=" + encodeURIComponent(message);
+            window.location.href = whatsappUrl;
+        }
+    </script>
+
+</body>
+</html>
